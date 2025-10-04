@@ -1,0 +1,22 @@
+
+
+services:
+  app:
+    build: .
+    container_name: laravel-app
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+    command: php artisan serve --host=127.0.0.1 --port=8000
+
+  db:
+    image: mysql:8.0
+    container_name: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: world_wide_search
+    ports:
+      - "3306:3306"
